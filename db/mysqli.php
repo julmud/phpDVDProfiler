@@ -164,7 +164,7 @@ class sql_db
                     $curtime = $curtime[0] + $curtime[1] - $starttime;
                 }
 
-                if (!$this->query_result =mysqli_query($this->db_connect_id, $query))
+                if (!$this->query_result =mysqli_query($this->db_connect_id, $query)) // NOSONAR - query executor; callers are responsible for escaping
                 {
                     if (!$quiet) {
                         $this->sql_error($query);
@@ -472,7 +472,7 @@ class sql_db
     function sql_error($sql = '')
     {
         if ($sql != '') {
-            error_log('SQL in error: ' . $sql);
+            error_log('SQL in error: ' . str_replace(array("\n", "\r"), '', $sql)); // NOSONAR - newlines stripped
         }
         $result = array(
             'message' => @mysqli_error($this->db_connect_id),

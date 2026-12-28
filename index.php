@@ -1579,7 +1579,7 @@ if ($action == 'main') {
                 $lastmedia = $media['lastmedia'];
             } else {
                 $sanitizedSql = str_replace(array("\n", "\r", "\t"), '', $sql);
-                error_log('lastmedia query returned no result! SQL: [' . $sanitizedSql . ']');
+                error_log('lastmedia query returned no result! SQL: [' . $sanitizedSql . ']'); // NOSONAR - newlines stripped
                 $lastmedia = '';
             }
             break;
