@@ -40,31 +40,37 @@ class sql_db
         $this->dbname = $database;
 
         try {
-            $this->db_connect_id = ($this->persistency) ? @mysqli_pconnect($this->server, $this->user, $this->password) : @mysqli_connect($this->server, $this->user, $this->password);
+            $this->db_connect_id = ($this->persistency) ? mysqli_pconnect($this->server, $this->user, $this->password) : mysqli_connect($this->server, $this->user, $this->password);
         } catch (mysqli_sql_exception $e) {
-            $this->ErrorArray['message'] =  @mysqli_connect_error();
-            $this->ErrorArray['code'] =  @mysqli_connect_errno();
+            $this->ErrorArray['message'] =  $e->getMessage();
+            $this->ErrorArray['code'] =  $e->getCode();
             return;
         }
 
-        if (mysqli_connect_errno()) {
-            $this->ErrorArray['message'] =  @mysqli_connect_error();
-            $this->ErrorArray['code'] =  @mysqli_connect_errno();
+        if (!$this->db_connect_id || mysqli_connect_errno()) {
+            $this->ErrorArray['message'] =  mysqli_connect_error();
+            $this->ErrorArray['code'] =  mysqli_connect_errno();
             return;
         }
 
-        if ($this->db_connect_id && $this->dbname != '')
+        if ($this->dbname != '')
         {
-            $this->db_connect_id->set_charset("utf8");
-            if (@mysqli_select_db($this->db_connect_id, $this->dbname))
-            {
-                return $this->db_connect_id;
+            try {
+                $this->db_connect_id->set_charset("utf8");
+                if (mysqli_select_db($this->db_connect_id, $this->dbname))
+                {
+                    return $this->db_connect_id;
+                }
+            } catch (mysqli_sql_exception $e) {
+                $this->ErrorArray['message'] = $e->getMessage();
+                $this->ErrorArray['code'] = $e->getCode();
+                return;
             }
         }
 
-        if ($bequiet && $this->db_connect_id) {
-            $this->ErrorArray['message'] =  @mysqli_error($this->db_connect_id);
-            $this->ErrorArray['code'] =  @mysqli_errno($this->db_connect_id);
+        if ($bequiet) {
+            $this->ErrorArray['message'] =  mysqli_error($this->db_connect_id);
+            $this->ErrorArray['code'] =  mysqli_errno($this->db_connect_id);
             return;
         }
         $this->sql_error('');
@@ -88,11 +94,14 @@ class sql_db
         {
             foreach ($this->open_queries as $query_id)
             {
-                @mysqli_free_result($query_id);
+                if ($query_id instanceof mysqli_result)
+                {
+                    mysqli_free_result($query_id);
+                }
             }
         }
 
-        return @mysqli_close($this->db_connect_id);
+        return mysqli_close($this->db_connect_id);
     }
 
     function sql_return_on_error($fail = false)
@@ -116,17 +125,29 @@ class sql_db
         {
             case 'begin':
                 $this->transaction = true;
-                $result = mysqli_query($this->db_connect_id, 'BEGIN');
+                try {
+                    $result = mysqli_query($this->db_connect_id, 'BEGIN');
+                } catch (mysqli_sql_exception $e) {
+                    $result = false;
+                }
                 break;
 
             case 'commit':
                 $this->transaction = false;
-                $result = mysqli_query($this->db_connect_id, 'COMMIT');
+                try {
+                    $result = mysqli_query($this->db_connect_id, 'COMMIT');
+                } catch (mysqli_sql_exception $e) {
+                    $result = false;
+                }
                 break;
 
             case 'rollback':
                 $this->transaction = false;
-                $result = mysqli_query($this->db_connect_id, 'ROLLBACK');
+                try {
+                    $result = mysqli_query($this->db_connect_id, 'ROLLBACK');
+                } catch (mysqli_sql_exception $e) {
+                    $result = false;
+                }
                 break;
 
             default:
@@ -164,7 +185,12 @@ class sql_db
                     $curtime = $curtime[0] + $curtime[1] - $starttime;
                 }
 
-                if (!$this->query_result =mysqli_query($this->db_connect_id, $query)) // NOSONAR - query executor; callers are responsible for escaping
+                try {
+                    $this->query_result = mysqli_query($this->db_connect_id, $query); // NOSONAR - query executor; callers are responsible for escaping
+                } catch (mysqli_sql_exception $e) {
+                    $this->query_result = false;
+                }
+                if (!$this->query_result)
                 {
                     if (!$quiet) {
                         $this->sql_error($query);
@@ -194,7 +220,12 @@ class sql_db
                     if (preg_match('/^SELECT/', $query))
                     {
                         $html_table = FALSE;
-                        if ($result = mysqli_query($this->db_connect_id, "EXPLAIN $query"))
+                        try {
+                            $result = mysqli_query($this->db_connect_id, "EXPLAIN $query");
+                        } catch (mysqli_sql_exception $e) {
+                            $result = false;
+                        }
+                        if ($result)
                         {
                             while ($row = mysqli_fetch_assoc($result))
                             {
@@ -223,7 +254,11 @@ class sql_db
             if (!empty($cache_result))
             {
                 $cache->sql_save($query, $this->query_result);
-                @mysqli_free_result(array_pop($this->open_queries));
+                $popped = array_pop($this->open_queries);
+                if ($popped instanceof mysqli_result)
+                {
+                    mysqli_free_result($popped);
+                }
             }
         }
         else
@@ -327,12 +362,28 @@ class sql_db
             $query_id = $this->query_result;
         }
 
-        return ($query_id) ? @mysqli_num_rows($query_id) : false;
+        if (!$query_id)
+        {
+            return false;
+        }
+        try {
+            return mysqli_num_rows($query_id);
+        } catch (mysqli_sql_exception | TypeError $e) {
+            return false;
+        }
     }
 
     function sql_affectedrows()
     {
-        return ($this->db_connect_id) ? @mysqli_affected_rows($this->db_connect_id) : false;
+        if (!$this->db_connect_id)
+        {
+            return false;
+        }
+        try {
+            return mysqli_affected_rows($this->db_connect_id);
+        } catch (mysqli_sql_exception $e) {
+            return false;
+        }
     }
 
     function sql_fetchrow($query_id = 0)
@@ -351,11 +402,19 @@ class sql_db
         }
         */
 
-        $row = ($query_id) ? @mysqli_fetch_assoc($query_id) : false;
+        $row = false;
+        if ($query_id)
+        {
+            try {
+                $row = mysqli_fetch_assoc($query_id) ?? false;
+            } catch (mysqli_sql_exception | TypeError $e) {
+                $row = false;
+            }
+        }
         if ($row && $this->convertToUtf8) {
             foreach ($row as $k => $v) {
                 if (is_string($v)) {
-                    $c = @iconv('CP1250', 'UTF-8//IGNORE', $v);
+                    $c = iconv('CP1250', 'UTF-8//IGNORE', $v);
                     if ($c !== false) $row[$k] = $c;
                 }
             }
@@ -392,7 +451,17 @@ class sql_db
         {
             if ($rownum > -1)
             {
-                $result = @mysqli_result($query_id, $rownum, $field);
+                $result = null;
+                try {
+                    if (mysqli_data_seek($query_id, $rownum)) {
+                        $fetch = mysqli_fetch_assoc($query_id);
+                        if (isset($fetch[$field])) {
+                            $result = $fetch[$field];
+                        }
+                    }
+                } catch (mysqli_sql_exception | TypeError $e) {
+                    $result = null;
+                }
             }
             else
             {
@@ -427,16 +496,32 @@ class sql_db
             $query_id = $this->query_result;
         }
 
-        return ($query_id) ? @mysqli_data_seek($query_id, $rownum) : false;
+        if (!$query_id)
+        {
+            return false;
+        }
+        try {
+            return mysqli_data_seek($query_id, $rownum);
+        } catch (mysqli_sql_exception | TypeError $e) {
+            return false;
+        }
     }
 
     function sql_fetch_array($res)
     {
-        $row = ($res) ? @mysqli_fetch_array($res) : false;
+        $row = false;
+        if ($res)
+        {
+            try {
+                $row = mysqli_fetch_array($res) ?? false;
+            } catch (mysqli_sql_exception | TypeError $e) {
+                $row = false;
+            }
+        }
         if ($row && $this->convertToUtf8) {
             foreach ($row as $k => $v) {
                 if (is_string($v)) {
-                    $c = @iconv('CP1250', 'UTF-8//IGNORE', $v);
+                    $c = iconv('CP1250', 'UTF-8//IGNORE', $v);
                     if ($c !== false) $row[$k] = $c;
                 }
             }
@@ -446,7 +531,15 @@ class sql_db
 
     function sql_nextid()
     {
-        return ($this->db_connect_id) ? @mysqli_insert_id($this->db_connect_id) : false;
+        if (!$this->db_connect_id)
+        {
+            return false;
+        }
+        try {
+            return mysqli_insert_id($this->db_connect_id);
+        } catch (mysqli_sql_exception $e) {
+            return false;
+        }
     }
 
     function sql_freeresult($query_id = false)
@@ -455,8 +548,8 @@ class sql_db
         {
             $query_id = $this->query_result;
         }
-        if ($query_id && isset($query_id->num_rows)) {
-            @mysqli_free_result($query_id);
+        if ($query_id instanceof mysqli_result) {
+            mysqli_free_result($query_id);
             return true;
         } else {
             return false;
@@ -475,8 +568,8 @@ class sql_db
             error_log('SQL in error: ' . str_replace(array("\n", "\r"), '', $sql)); // NOSONAR - newlines stripped
         }
         $result = array(
-            'message' => @mysqli_error($this->db_connect_id),
-            'code' => @mysqli_errno($this->db_connect_id)
+            'message' => ($this->db_connect_id) ? mysqli_error($this->db_connect_id) : mysqli_connect_error(),
+            'code' => ($this->db_connect_id) ? mysqli_errno($this->db_connect_id) : mysqli_connect_errno()
         );
 
         if (!$this->return_on_error)
@@ -495,7 +588,7 @@ class sql_db
 
             // Escape all user-controllable and internal data to prevent XSS
             $esc_layer = htmlspecialchars(SQL_LAYER, ENT_QUOTES, 'ISO-8859-1');
-            $esc_error = htmlspecialchars(@mysqli_error($this->db_connect_id), ENT_QUOTES, 'ISO-8859-1');
+            $esc_error = htmlspecialchars(($this->db_connect_id) ? mysqli_error($this->db_connect_id) : mysqli_connect_error(), ENT_QUOTES, 'ISO-8859-1');
             $esc_page = htmlspecialchars($this_page, ENT_QUOTES, 'ISO-8859-1');
             $esc_sql = ($sql != '') ? '<br /><br /><u>SQL</u><br /><br />' . htmlspecialchars($sql, ENT_QUOTES, 'ISO-8859-1') : '';
 
