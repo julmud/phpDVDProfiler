@@ -1403,7 +1403,7 @@ if (isset($letter) && ($lettermeaning == 1 || $ajax)) {
     if ($letter == "0" || $letter == "0-9")
         $where .= " AND dvd.sorttitle < 'A'";
     else
-        $where .= " AND dvd.sorttitle LIKE '$letter%'";
+        $where .= " AND dvd.sorttitle LIKE '" . $db->sql_escape($letter) . "%'";
 }
 
 $srchtext = preg_replace('/(\\\\)*\'/', '\\\\\'', $searchtext);
@@ -1461,6 +1461,8 @@ case 'purchase':
     $Extra = "dvd WHERE purchaseplace = '$srchtext' AND";
     break;
 case 'lock':
+    if (!preg_match('/^[A-Za-z0-9_]+$/', $srchtext))
+        $srchtext = 'locked';
     $Extra = "dvd,$DVD_LOCKS_TABLE locks WHERE dvd.id=locks.id AND locks.$srchtext=1 AND";
     break;
 case 'tag':

@@ -136,9 +136,9 @@ if (!isset($searchby)) $searchby = '';
 if (!isset($searchtext)) $searchtext = '';
 if ($searchtext == '') $searchby = '';
 
-$ws_wb = "(eventtype='$watched'";
+$ws_wb = "(eventtype='" . $db->sql_escape($watched) . "'";
 if (isset($ws_borrowed_is_watched) && $ws_borrowed_is_watched)
-    $ws_wb .= "OR eventtype='$borrowed'";
+    $ws_wb .= "OR eventtype='" . $db->sql_escape($borrowed) . "'";
 
 $ws_wb .= ')';
 
@@ -879,7 +879,7 @@ global $IsPrivate, $wssortorder, $numcols, $uclass, $yclass, $ws_title, $sort, $
     if (!isset($wssortorder))
         $wssortorder = "sorttitle";
 
-    if (!isset($sort) || !$sort)
+    if (!isset($sort) || !array_key_exists($sort, $defaultorder))
         $sort = $wssortorder;
 
     if (!isset($order) || ($order != 'asc' && $order != 'desc')) {
@@ -913,7 +913,7 @@ global $IsPrivate, $wssortorder, $numcols, $uclass, $yclass, $ws_title, $sort, $
 </tr>
 EOT;
 
-    $ym = $year . "-" . $month;
+    $ym = sprintf('%04d-%02d', (int)$year, (int)$month);
     $cmd = "SELECT e.id,title,runningtime,timestamp,reviewfilm FROM $DVD_TABLE d, $DVD_EVENTS_TABLE e WHERE e.id=d.id AND e.uid=$uid "
         ."AND $ws_wb AND SUBSTRING(timestamp,1,7)='$ym'";
     if (($handleadult == 2) || (($handleadult == 1) && !$IsPrivate))
