@@ -48,8 +48,8 @@ if (isset($_GET['tmdb_action'])) {
         if (!in_array($size, $allowedSizes, true)) { echo json_encode(['error' => 'Invalid size']); exit; }
 
         // Validate $poster_path: /alphanumeric name + image extension (e.g. /abc123.jpg)
-        if (!preg_match('#^/([a-zA-Z0-9_-]+)\.(jpe?g|png|webp)$#i', $poster_path, $pm)) { echo json_encode(['error' => 'Invalid poster path']); exit; }
-        $img_url = $TMDB_IMG_BASE . $size . '/' . $pm[1] . '.' . strtolower($pm[2]);
+        if (!preg_match('#^/[a-zA-Z0-9_-]+\.(jpe?g|png|webp)$#i', $poster_path)) { echo json_encode(['error' => 'Invalid poster path']); exit; }
+        $img_url = $TMDB_IMG_BASE . $size . '/' . basename($poster_path);
 
         // Look up the media ID in the database to avoid constructing paths from user input
         $row = $db->sql_fetchrow($db->sql_query(

@@ -237,14 +237,16 @@ if ($step === 2) {
         exit;
     }
 
-    // Validate dbname and table_prefix: only alphanumeric and underscore allowed
+    // Sanitize dbname and table_prefix to [a-zA-Z0-9_] only
     // (prevents SQL injection via CREATE DATABASE and schema replacement)
-    if (!preg_match('/^[a-zA-Z0-9_]+$/', $dbname)) {
+    $dbname = preg_replace('/\W/', '', $dbname);
+    $table_prefix = preg_replace('/\W/', '', $table_prefix);
+    if ($dbname === '') {
         $_SESSION['inst_error'] = 'Database name may only contain letters, numbers, and underscores.';
         header('Location: install.php?step=1');
         exit;
     }
-    if (!preg_match('/^[a-zA-Z0-9_]+$/', $table_prefix)) {
+    if ($table_prefix === '') {
         $_SESSION['inst_error'] = 'Table prefix may only contain letters, numbers, and underscores.';
         header('Location: install.php?step=1');
         exit;
