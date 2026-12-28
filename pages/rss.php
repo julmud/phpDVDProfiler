@@ -73,11 +73,14 @@ defined('IN_SCRIPT') || define('IN_SCRIPT', 1);
 $rss_allow_rss = 1;
 $rss_logo_url = "";
 $rss_feeddescription = "DVDs I've bought recently...";
-$rss_overview_length = 100;
+$rss_overview_length = 500;
 $rss_items = 10;
 $rss_thumbnail = 1;
 $rss_thumbnail_width = 60;
 $rss_report_leafs = true;
+$rss_show_purchase_place = false;   // true = include purchase place in each item
+$rss_show_notes = false;            // true = include profile notes in each item
+$rss_static_file = '';              // e.g. 'rss.xml' = also write the feed to a static file on each request
 ################ RSS DEFAULT VALUES ################
 
 include_once('global.php');
@@ -503,7 +506,7 @@ if ($rss_report_leafs) {
         $alphasql.=")";
     }
 
-    $fieldlist="dvd.id, upc, builtinmediatype, custommediatype, title, description, overview, collectionnumber, rating, productionyear, purchasedate, purchaseplace, released";
+    $fieldlist="dvd.id, upc, builtinmediatype, custommediatype, title, description, overview, notes, collectionnumber, rating, productionyear, purchasedate, purchaseplace, released";
     switch ($type) {
     case 'all':
         $rss_feeddescription = "Owned DVDs";
@@ -627,6 +630,7 @@ if ($rss_report_leafs) {
 
     header('Content-Type: application/rss+xml');
     header('Content-Encoding: ISO-8859-1');
+    if ($rss_static_file !== '') ob_start();
     echo '<?xml version="1.0" encoding="ISO-8859-1"?>'."\n";
 ?>
 <rss version="2.0">
@@ -725,6 +729,10 @@ if ($rss_report_leafs) {
         }
         echo "          <b>".$lang['PRODUCTIONYEAR'].":</b> ".$dvd['productionyear']."<br>\n";
         echo "          <b>".$lang['RATING'].":</b> ".$dvd['rating']."<br>\n";
+        if ($rss_show_purchase_place && !empty($dvd['purchaseplace']))
+            echo "          <b>".$lang['PURCHASEPLACE'].":</b> ".htmlspecialchars($dvd['purchaseplace'], ENT_COMPAT, 'ISO-8859-1')."<br>\n";
+        if ($rss_show_notes && !empty($dvd['notes']))
+            echo "          <p>".htmlspecialchars($dvd['notes'], ENT_COMPAT, 'ISO-8859-1')."</p>\n";
 
         if ($dvd['overview'] != '' && $rss_overview_length != 0)
             echo "          <p>".$dvd['overview']."</p>\n";
@@ -737,3 +745,10 @@ DebugSQL($db, "rss");
 ?>
 </channel>
 </rss>
+<?php
+if ($rss_static_file !== '') {
+    $rss_xml = ob_get_clean();
+    echo $rss_xml;
+    @file_put_contents(BASE_PATH . $rss_static_file, $rss_xml);
+}
+?>
