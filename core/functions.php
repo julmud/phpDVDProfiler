@@ -1133,7 +1133,8 @@ function GetRatingLogo($locale, $ratingsystem, $rating) {
 
 function tmdbLookupImdbId($title, $year = '', $originalTitle = '') {
     global $tmdb_api_key;
-    $apiKey = (isset($tmdb_api_key) && $tmdb_api_key !== '') ? $tmdb_api_key : '134b15beef358903890a761f41dd98d8';
+    $apiKey = (isset($tmdb_api_key) && $tmdb_api_key !== '') ? $tmdb_api_key : '';
+    if ($apiKey === '') return null;
     $ctx = stream_context_create(['http' => ['timeout' => 5]]);
 
     $url = "https://api.themoviedb.org/3/search/movie?api_key=$apiKey"

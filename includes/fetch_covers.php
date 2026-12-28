@@ -6,7 +6,7 @@ if (!defined('IN_SCRIPT')) {
 }
 
 $cf_standalone = empty($ajax);
-$TMDB_API_KEY = (isset($tmdb_api_key) && $tmdb_api_key !== '') ? $tmdb_api_key : '134b15beef358903890a761f41dd98d8';
+$TMDB_API_KEY = (isset($tmdb_api_key) && $tmdb_api_key !== '') ? $tmdb_api_key : '';
 $TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/';
 
 // Handle AJAX API actions (search / download)
@@ -15,6 +15,7 @@ if (isset($_GET['tmdb_action'])) {
     $db->convertToUtf8 = true;
 
     if ($_GET['tmdb_action'] === 'search') {
+        if ($TMDB_API_KEY === '') { echo json_encode(['error' => 'TMDB API key is not configured']); exit; }
         $query = $_GET['query'] ?? '';
         $year = $_GET['year'] ?? '';
         $url = "https://api.themoviedb.org/3/search/movie?api_key=$TMDB_API_KEY"

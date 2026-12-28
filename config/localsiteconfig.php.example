@@ -1,0 +1,38 @@
+<?php
+// Example local site configuration.
+// Copy this file to config/localsiteconfig.php and adjust the values.
+// The web installer (install.php) generates this file automatically.
+
+// Database connection
+$dbhost = 'localhost';
+$dbport = 3306;
+$dbname = 'dvdprofiler';
+$dbuser = 'dvdprofiler';
+$dbpass = 'secret';
+$table_prefix = 'dvdprof_';
+
+// Credentials for the collection update page
+$update_login = 'admin';
+$update_pass = 'secret';
+$force_formlogin = 1;
+
+// Site title
+$sitetitle = 'My DVD Collection';
+
+// Theme and UI preferences
+$skinfile = 'internal';
+$allowskins = true;
+$allowtitlesperpage = true;
+$allowsecondcol = true;
+$allowthirdcol = true;
+$allowdefaultsorttype = true;
+$allowstickyboxsets = true;
+$allowlocale = true;
+$allowpopupimages = true;
+$allowactorsort = true;
+$allowtitledesc = true;
+
+// TMDB API key for the cover fetcher (get one at https://www.themoviedb.org/settings/api)
+// Required to use includes/fetch_covers.php and automatic IMDB lookup.
+// Leave empty to disable TMDB features.
+$tmdb_api_key = '';
