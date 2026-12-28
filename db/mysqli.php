@@ -221,7 +221,7 @@ class sql_db
                     {
                         $html_table = FALSE;
                         try {
-                            $result = mysqli_query($this->db_connect_id, "EXPLAIN $query");
+                            $result = mysqli_query($this->db_connect_id, "EXPLAIN $query"); // NOSONAR - explain mode is restricted to SELECT queries
                         } catch (mysqli_sql_exception $e) {
                             $result = false;
                         }
