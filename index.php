@@ -73,9 +73,9 @@ if ($action == 'phpinfo') {
 }
 
 if ($action == 'HealthCheck') {
-    $badlogin = !isset($_GET['auth_login']) ||
-              ($_GET['auth_login'] != $update_login) ||
-              ($_GET['auth_pass'] != $update_pass);
+    $badlogin = !isset($_GET['auth_login'], $_GET['auth_pass']) ||
+              !hash_equals((string)$update_login, (string)$_GET['auth_login']) ||
+              !hash_equals((string)$update_pass, (string)$_GET['auth_pass']);
     if ($inbrowser && $badlogin) {
         header("HTTP/1.0 401 Bad Username/Password", true, 401);
         $str = '<div id="phpdvd_notice" style="display:none">401</div>Bad Username/Password.';
@@ -212,8 +212,9 @@ if ($action == 'upload_collection' && $_SERVER['REQUEST_METHOD'] == 'POST') {
     $upload_ok = false;
 
     // Authentication check applies to both delete and upload
-    $badlogin = !isset($_POST['auth_login']) ||
-        ($_POST['auth_login'] != $update_login) || ($_POST['auth_pass'] != $update_pass);
+    $badlogin = !isset($_POST['auth_login'], $_POST['auth_pass']) ||
+        !hash_equals((string)$update_login, (string)$_POST['auth_login']) ||
+        !hash_equals((string)$update_pass, (string)$_POST['auth_pass']);
 
     if ($badlogin) {
         $upload_msg = $lang['BADLOGIN'];
@@ -278,9 +279,9 @@ if ($action == 'update' || $action == 'CompleteUpdate' || $action == 'UpdateStat
             isset($_SERVER["SERVER_SOFTWARE"]) &&
             preg_match('/Apache/i', $_SERVER['SERVER_SOFTWARE'])) {
 // Do Basic HTTP authentification on Apache servers
-            if (!isset($PHP_AUTH_USER) ||
-                (($PHP_AUTH_USER != $update_login) ||
-                 ($PHP_AUTH_PW != $update_pass))) {
+            if (!isset($PHP_AUTH_USER, $PHP_AUTH_PW) ||
+                !hash_equals((string)$update_login, (string)$PHP_AUTH_USER) ||
+                !hash_equals((string)$update_pass, (string)$PHP_AUTH_PW)) {
 // If empty or incorrect, send header causing dialog box to appear
                 header('WWW-Authenticate: Basic realm="phpDVDprofiler Update"');
                 header('HTTP/1.0 401 Unauthorized');
@@ -293,9 +294,9 @@ if ($action == 'update' || $action == 'CompleteUpdate' || $action == 'UpdateStat
         }
         else {
 // Do form based authentification on all other servers
-            $badlogin = !isset($_POST['auth_login']) ||
-                     (($_POST['auth_login'] != $update_login) ||
-                      ($_POST['auth_pass'] != $update_pass));
+            $badlogin = !isset($_POST['auth_login'], $_POST['auth_pass']) ||
+                     !hash_equals((string)$update_login, (string)$_POST['auth_login']) ||
+                     !hash_equals((string)$update_pass, (string)$_POST['auth_pass']);
             $showdb = ($db_fast_update)? 'checked': '';
             $showcheck = ($RemoveChecked)? 'checked': '';
             $allowremove = '';

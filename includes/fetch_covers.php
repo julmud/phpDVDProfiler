@@ -14,6 +14,15 @@ if (isset($_GET['tmdb_action'])) {
     header('Content-Type: application/json; charset=UTF-8');
     $db->convertToUtf8 = true;
 
+    $cf_auth_ok = isset($_GET['auth_login'], $_GET['auth_pass']) &&
+        hash_equals((string)$update_login, (string)$_GET['auth_login']) &&
+        hash_equals((string)$update_pass, (string)$_GET['auth_pass']);
+    if (!$cf_auth_ok) {
+        http_response_code(401);
+        echo json_encode(['error' => 'Authentication required']);
+        exit;
+    }
+
     if ($_GET['tmdb_action'] === 'search') {
         if ($TMDB_API_KEY === '') { echo json_encode(['error' => 'TMDB API key is not configured']); exit; }
         $query = $_GET['query'] ?? '';
@@ -131,6 +140,11 @@ if ($cf_standalone) {
     </div>
   </div>
 
+  <div class="d-flex gap-2 mb-3">
+    <input type="text" class="form-control form-control-sm" id="cf-auth-login" placeholder="<?= $lang['LOGIN'] ?>" style="max-width:160px" autocomplete="username">
+    <input type="password" class="form-control form-control-sm" id="cf-auth-pass" placeholder="<?= $lang['PASSWORD'] ?>" style="max-width:160px" autocomplete="current-password">
+  </div>
+
 <?php if ($missing > 0): ?>
   <div class="d-flex align-items-center gap-3 mb-3">
     <button class="btn btn-sm btn-primary" onclick="cfAutoFetchAll()"><?= $lang['CF']['AUTOFETCH'] ?></button>
@@ -208,6 +222,12 @@ if ($cf_standalone) {
     var cfCurId = '';
     var cfModalInstance = new bootstrap.Modal(document.getElementById('cfModal'));
 
+    function cfAuthQS() {
+        var l = document.getElementById('cf-auth-login').value;
+        var p = document.getElementById('cf-auth-pass').value;
+        return '&auth_login=' + encodeURIComponent(l) + '&auth_pass=' + encodeURIComponent(p);
+    }
+
     window.cfSearch = function(id, title, year) {
         cfCurId = id;
         document.getElementById('cfModalTitle').textContent = title;
@@ -225,7 +245,7 @@ if ($cf_standalone) {
         document.getElementById('cfModalLoad').style.display = '';
         document.getElementById('cfModalRes').innerHTML = '';
 
-        var url = 'fetch_covers.php?tmdb_action=search&query=' + encodeURIComponent(q);
+        var url = 'fetch_covers.php?tmdb_action=search&query=' + encodeURIComponent(q) + cfAuthQS();
         if (y) url += '&year=' + encodeURIComponent(y);
 
         fetch(url).then(function(r){return r.json();}).then(function(data) {
@@ -251,7 +271,7 @@ if ($cf_standalone) {
 
     window.cfDownload = function(id, path, el) {
         if (el) { document.querySelectorAll('.cf-poster-item img').forEach(function(i){i.classList.remove('selected');}); el.classList.add('selected'); }
-        var url = 'fetch_covers.php?tmdb_action=download&mediaid='+encodeURIComponent(id)+'&poster_path='+encodeURIComponent(path)+'&size=original';
+        var url = 'fetch_covers.php?tmdb_action=download&mediaid='+encodeURIComponent(id)+'&poster_path='+encodeURIComponent(path)+'&size=original'+cfAuthQS();
         fetch(url).then(function(r){return r.json();}).then(function(d) {
             if (d.error) { alert(d.error); return; }
             var s = document.getElementById('cf-st-'+id);
@@ -284,13 +304,13 @@ if ($cf_standalone) {
             bar.textContent = (i+1)+' / '+missing.length;
             stat.textContent = d.title + '...';
 
-            var sUrl = 'fetch_covers.php?tmdb_action=search&query='+encodeURIComponent(d.title);
+            var sUrl = 'fetch_covers.php?tmdb_action=search&query='+encodeURIComponent(d.title)+cfAuthQS();
             if (d.year && d.year !== '0') sUrl += '&year='+encodeURIComponent(d.year);
 
             fetch(sUrl).then(function(r){return r.json();}).then(function(data) {
                 var r = (data.results||[]).filter(function(x){return x.poster_path;});
                 if (!r.length) { fail++; var s=document.getElementById('cf-st-'+d.id); if(s) s.innerHTML='<span class="text-warning">?</span>'; setTimeout(function(){next(i+1);},300); return; }
-                var dlUrl = 'fetch_covers.php?tmdb_action=download&mediaid='+encodeURIComponent(d.id)+'&poster_path='+encodeURIComponent(r[0].poster_path)+'&size=original';
+                var dlUrl = 'fetch_covers.php?tmdb_action=download&mediaid='+encodeURIComponent(d.id)+'&poster_path='+encodeURIComponent(r[0].poster_path)+'&size=original'+cfAuthQS();
                 return fetch(dlUrl).then(function(r){return r.json();}).then(function(dd) {
                     if (dd.success) { ok++; var s=document.getElementById('cf-st-'+d.id); if(s) s.innerHTML='<span class="text-success">OK</span>'; } else { fail++; }
                     setTimeout(function(){next(i+1);},500);
