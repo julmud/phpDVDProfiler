@@ -13,3 +13,4 @@ localsiteconfig.php*
 *.xml
 *.xml.gz
 README.md
+!fixtures/Collection.xml
