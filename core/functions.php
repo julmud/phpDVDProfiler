@@ -1115,9 +1115,9 @@ function GetRatingLogo($locale, $ratingsystem, $rating) {
     // If you don't need to handle multi-byte characters
     // you can use preg_replace rather than mb_ereg_replace
     // Thanks @Lukasz Rysiak!
-    $normalized = mb_ereg_replace("([^\w\s\d\-_~,;\[\]\(\).\+])", '', $normalized);
+    $normalized = preg_replace('/[^\w\s\d\-_~,;\[\]\(\).\+]/u', '', $normalized);
     // Remove any runs of periods (thanks falstro!)
-    $normalized = mb_ereg_replace("([\.]{2,})", '', $normalized);
+    $normalized = preg_replace('/\.{2,}/u', '', $normalized);
     $logo = _testFile($normalized);
     if ($logo) {
         return $logo;
