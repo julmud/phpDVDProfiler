@@ -11,4 +11,4 @@ jobs:
     - uses: actions/checkout@v1
 
     - name: PHP Syntax Checker (Lint)
-      uses: StephaneBour/actions-php-lint@8.4
+      uses: StephaneBour/actions-php-lint@e81e93ef8d421a09e434b715766a89679dd974dc # 8.4
