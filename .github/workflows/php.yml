@@ -1,6 +1,6 @@
 name: PHP Syntax Checker
 
-on: [push,workflow_dispatch]
+on: [push,pull_request,workflow_dispatch]
 
 jobs:
   build:
@@ -8,7 +8,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+    - uses: shivammathur/setup-php@04c7ca5cdf3849c2db2777e8d3d97c6932b57601 # 2.9.0
+      with:
+        php-version: '8.5'
 
     - name: PHP Syntax Checker (Lint)
-      uses: StephaneBour/actions-php-lint@8.4
+      run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Collection>
+  <!-- Blank profile: title only -->
+  <DVD>
+    <ID>000000000000</ID>
+    <Title>Untitled Test Profile</Title>
+  </DVD>
+
+  <!-- Plain DVD -->
+  <DVD>
+    <ID>024543123456</ID>
+    <UPC>024543123456</UPC>
+    <CollectionNumber>1</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test DVD Movie</Title>
+    <OriginalTitle>Test DVD Movie</OriginalTitle>
+    <MediaTypes>
+      <DVD>true</DVD>
+      <HDDVD>false</HDDVD>
+      <BluRay>false</BluRay>
+      <UltraHD>false</UltraHD>
+      <CustomMediaType></CustomMediaType>
+    </MediaTypes>
+    <Regions>
+      <Region>1</Region>
+      <Region>2</Region>
+    </Regions>
+    <RatingSystem>MPAA</RatingSystem>
+    <Rating>PG-13</Rating>
+    <ProductionYear>2001</ProductionYear>
+    <Released>2001-11-22</Released>
+    <RunningTime>134</RunningTime>
+    <Genres>
+      <Genre>Action</Genre>
+      <Genre>Adventure</Genre>
+    </Genres>
+    <Overview>A simple DVD profile used for fixture testing.</Overview>
+    <Notes>Fixture note.</Notes>
+    <Actors>
+      <Actor FirstName="John" MiddleName="" LastName="Doe" Role="Hero" BirthYear="1970"/>
+    </Actors>
+    <Credits>
+      <Credit CreditType="Direction" CreditSubtype="Director" FirstName="Jane" LastName="Smith"/>
+    </Credits>
+    <Tags>
+      <Tag FullName="TestTag"/>
+    </Tags>
+    <EasterEggs>Hidden feature for testing.</EasterEggs>
+    <Locks>
+      <Entire>false</Entire>
+    </Locks>
+  </DVD>
+
+  <!-- DVD boxset parent + two children -->
+  <DVD>
+    <ID>024543200001</ID>
+    <UPC>024543200001</UPC>
+    <CollectionNumber>2</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test DVD Trilogy</Title>
+    <MediaTypes>
+      <DVD>true</DVD>
+      <HDDVD>false</HDDVD>
+      <BluRay>false</BluRay>
+      <UltraHD>false</UltraHD>
+    </MediaTypes>
+    <Regions><Region>1</Region></Regions>
+    <ProductionYear>2003</ProductionYear>
+    <BoxSet>
+      <Contents>
+        <Content>024543200002</Content>
+        <Content>024543200003</Content>
+      </Contents>
+    </BoxSet>
+  </DVD>
+  <DVD>
+    <ID>024543200002</ID>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test DVD Trilogy: Part One</Title>
+    <MediaTypes><DVD>true</DVD></MediaTypes>
+    <Regions><Region>1</Region></Regions>
+    <ProductionYear>2001</ProductionYear>
+    <RunningTime>120</RunningTime>
+  </DVD>
+  <DVD>
+    <ID>024543200003</ID>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test DVD Trilogy: Part Two</Title>
+    <MediaTypes><DVD>true</DVD></MediaTypes>
+    <Regions><Region>1</Region></Regions>
+    <ProductionYear>2002</ProductionYear>
+    <RunningTime>125</RunningTime>
+  </DVD>
+
+  <!-- HD-DVD -->
+  <DVD>
+    <ID>012569815555</ID>
+    <UPC>012569815555</UPC>
+    <CollectionNumber>3</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test HD-DVD Feature</Title>
+    <MediaTypes>
+      <DVD>false</DVD>
+      <HDDVD>true</HDDVD>
+      <BluRay>false</BluRay>
+      <UltraHD>false</UltraHD>
+    </MediaTypes>
+    <Regions><Region>0</Region></Regions>
+    <ProductionYear>2006</ProductionYear>
+    <Released>2006-04-18</Released>
+    <RunningTime>110</RunningTime>
+  </DVD>
+
+  <!-- Blu-ray -->
+  <DVD>
+    <ID>0043396522222</ID>
+    <UPC>0043396522222</UPC>
+    <CollectionNumber>4</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test Blu-ray Movie</Title>
+    <MediaTypes>
+      <DVD>false</DVD>
+      <HDDVD>false</HDDVD>
+      <BluRay>true</BluRay>
+      <UltraHD>false</UltraHD>
+    </MediaTypes>
+    <Regions><Region>A</Region></Regions>
+    <ProductionYear>2010</ProductionYear>
+    <Released>2010-06-01</Released>
+    <RunningTime>148</RunningTime>
+  </DVD>
+
+  <!-- Blu-ray boxset parent + child -->
+  <DVD>
+    <ID>0043396700001</ID>
+    <UPC>0043396700001</UPC>
+    <CollectionNumber>5</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test Blu-ray Collection</Title>
+    <MediaTypes>
+      <DVD>false</DVD>
+      <HDDVD>false</HDDVD>
+      <BluRay>true</BluRay>
+      <UltraHD>false</UltraHD>
+    </MediaTypes>
+    <Regions><Region>A</Region></Regions>
+    <ProductionYear>2015</ProductionYear>
+    <BoxSet>
+      <Contents>
+        <Content>0043396700002</Content>
+      </Contents>
+    </BoxSet>
+  </DVD>
+  <DVD>
+    <ID>0043396700002</ID>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test Blu-ray Collection: Film One</Title>
+    <MediaTypes><BluRay>true</BluRay></MediaTypes>
+    <Regions><Region>A</Region></Regions>
+    <ProductionYear>2014</ProductionYear>
+    <RunningTime>101</RunningTime>
+  </DVD>
+
+  <!-- 4K Ultra HD Blu-ray -->
+  <DVD>
+    <ID>0043396999999</ID>
+    <UPC>0043396999999</UPC>
+    <CollectionNumber>6</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Test 4K UHD Movie</Title>
+    <MediaTypes>
+      <DVD>false</DVD>
+      <HDDVD>false</HDDVD>
+      <BluRay>true</BluRay>
+      <UltraHD>true</UltraHD>
+    </MediaTypes>
+    <Regions><Region>0</Region></Regions>
+    <ProductionYear>2020</ProductionYear>
+    <Released>2020-09-15</Released>
+    <RunningTime>155</RunningTime>
+  </DVD>
+
+  <!-- Non-English profile -->
+  <DVD>
+    <ID>8594163150000</ID>
+    <UPC>8594163150000</UPC>
+    <CollectionNumber>7</CollectionNumber>
+    <CollectionType>Owned</CollectionType>
+    <Title>Testovací český film</Title>
+    <OriginalTitle>Testovací český film</OriginalTitle>
+    <MediaTypes>
+      <DVD>true</DVD>
+      <HDDVD>false</HDDVD>
+      <BluRay>false</BluRay>
+      <UltraHD>false</UltraHD>
+    </MediaTypes>
+    <Regions><Region>2</Region></Regions>
+    <CountryOfOrigin>Czech Republic</CountryOfOrigin>
+    <ProductionYear>1999</ProductionYear>
+    <RunningTime>97</RunningTime>
+    <Genres><Genre>Komedie</Genre></Genres>
+    <Overview>Český profil pro testování neanglického obsahu: ěščřžýáíéů.</Overview>
+  </DVD>
+</Collection>
