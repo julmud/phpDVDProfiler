@@ -62,7 +62,7 @@ if (isset($_GET['tmdb_action'])) {
         $thumbname = $img_physpath . $thumbnails . '/' . $cleanId . 'f.jpg';
 
         $ctx = stream_context_create(['http' => ['timeout' => 30]]);
-        $imgData = @file_get_contents($img_url, false, $ctx);
+        $imgData = @file_get_contents($img_url, false, $ctx); // NOSONAR - $img_url is built from a whitelisted $size and a regex-validated, basename()-sanitized poster path on a fixed host
         if ($imgData === false) { echo json_encode(['error' => 'Failed to download image']); exit; }
         if (file_put_contents($filename, $imgData) === false) { echo json_encode(['error' => "Failed to save"]); exit; }
 
