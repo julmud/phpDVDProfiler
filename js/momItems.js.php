@@ -13,7 +13,7 @@ include('siteconfig.php');
 if (is_readable(BASE_PATH . 'config/' . $localsiteconfig))
     include($localsiteconfig);
 
-header('Content-Type: text/javascript; charset="windows-1252";');
+header('Content-Type: text/javascript; charset="UTF-8";');
 ?>
 /* Vision Slidemen� 1.0                        */
 /* Copyright (C) 2002 Matthias Mohr            */

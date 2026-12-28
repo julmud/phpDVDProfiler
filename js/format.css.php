@@ -13,7 +13,7 @@ include_once('siteconfig.php');
 if (is_readable(BASE_PATH . 'config/' . $localsiteconfig))
     include_once($localsiteconfig);
 
-@header('Content-Type: text/css; charset="windows-1252";');
+@header('Content-Type: text/css; charset="UTF-8";');
 echo <<<EOT
 body {  background-color: $ClassColor[1]; }
 

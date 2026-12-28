@@ -1,7 +1,7 @@
 <?php
-/*  $Id$    */
+/*  $Id: 6a87886194c1f4af6bca04fcba0151347cbbed61 $    */
 
-header('Content-Type: text/html; charset="windows-1252";');
+header('Content-Type: text/html; charset="UTF-8";');
 
 function print_param($param, $processed) {
 global $debugskin;

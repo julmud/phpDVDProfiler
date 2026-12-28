@@ -27,7 +27,7 @@ include_once('global.php');
 
         $dvd['p_overview'] = $dvd['overview'];
         if (!$AllowHTMLInOverview)
-            $dvd['p_overview'] = htmlspecialchars($dvd['p_overview'], ENT_COMPAT, 'ISO-8859-1');
+            $dvd['p_overview'] = htmlspecialchars($dvd['p_overview'], ENT_COMPAT, 'UTF-8');
         $dvd['p_overview'] = nl2br(fix1252($dvd['p_overview']));
         $dvd['p_casetype'] = $lang[strtoupper(str_replace(' ', '', $dvd['casetype']))];
         $runtime = "$dvd[runningtime] $lang[MINUTES]";
@@ -64,9 +64,9 @@ include_once('global.php');
             if ($regions != '') $regions = substr($regions, 0, -1);
         }
 
-        $dvd['title']         = fix1252(htmlspecialchars($dvd['title'], ENT_COMPAT, 'ISO-8859-1'));
+        $dvd['title']         = fix1252(htmlspecialchars($dvd['title'], ENT_COMPAT, 'UTF-8'));
 
-        header('Content-Type: text/html; charset="windows-1252";');
+        header('Content-Type: text/html; charset="UTF-8";');
         echo <<<EOT
 <html>
     <head>

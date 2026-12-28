@@ -129,8 +129,8 @@ $RemoveNoRSSTagged = "(SELECT COUNT(*) FROM $DVD_TAGS_TABLE WHERE id = dvd.id AN
 if ($filter <> "NA" && $filter <> "") {
 
     header('Content-Type: application/rss+xml');
-    header('Content-Encoding: ISO-8859-1');
-    echo '<?xml version="1.0" encoding="ISO-8859-1"?>'."\n";
+    header('Content-Encoding: UTF-8');
+    echo '<?xml version="1.0" encoding="UTF-8"?>'."\n";
     ?>
     <rss version="2.0">
     <!-- phpDVDProfiler RSS Version <?php echo $rssver; ?> -->
@@ -431,8 +431,8 @@ if ($iPhone <> "" && !isset($_GET['asql']) && $type == "all" && ($filter == "" |
 
 
     header('Content-Type: application/rss+xml');
-    header('Content-Encoding: ISO-8859-1');
-    echo '<?xml version="1.0" encoding="ISO-8859-1"?>'."\n";
+    header('Content-Encoding: UTF-8');
+    echo '<?xml version="1.0" encoding="UTF-8"?>'."\n";
     ?>
     <rss version="2.0">
     <!-- phpDVDProfiler RSS Version <?php echo $rssver; ?> -->
@@ -629,9 +629,9 @@ if ($rss_report_leafs) {
     $result = $db->sql_query($sql);
 
     header('Content-Type: application/rss+xml');
-    header('Content-Encoding: ISO-8859-1');
+    header('Content-Encoding: UTF-8');
     if ($rss_static_file !== '') ob_start();
-    echo '<?xml version="1.0" encoding="ISO-8859-1"?>'."\n";
+    echo '<?xml version="1.0" encoding="UTF-8"?>'."\n";
 ?>
 <rss version="2.0">
 <!-- phpDVDProfiler RSS Version <?php echo $rssver; ?> -->
@@ -657,14 +657,14 @@ if ($rss_report_leafs) {
         $releaseddate_int=intval($dvd['released']);
         $dvd['purchasedate'] = fix88595(ucwords(strftimeReplacement($lang['DATEFORMAT'], $dvd['purchasedate'])));
         $dvd['released'] = fix88595(ucwords(strftimeReplacement($lang['DATEFORMAT'], $dvd['released'])));
-        $dvd['title'] = htmlspecialchars($dvd['title'], ENT_COMPAT, 'ISO-8859-1');
+        $dvd['title'] = htmlspecialchars($dvd['title'], ENT_COMPAT, 'UTF-8');
 
 // Now overview can have html in it ... truncate if necessary, and append closing bold and italic tags just in case :)
         if (isset($rss_overview_length) && $rss_overview_length > -1) {
             if ($iPhone <> "") {
-//              $dvd['overview'] = htmlspecialchars($dvd['overview'], ENT_COMPAT, 'ISO-8859-1');
+//              $dvd['overview'] = htmlspecialchars($dvd['overview'], ENT_COMPAT, 'UTF-8');
             } else {
-//              $dvd['overview'] = htmlspecialchars(substr($dvd['overview'], 0, $rss_overview_length), ENT_COMPAT, 'ISO-8859-1');
+//              $dvd['overview'] = htmlspecialchars(substr($dvd['overview'], 0, $rss_overview_length), ENT_COMPAT, 'UTF-8');
                 $dvd['overview'] = substr($dvd['overview'], 0, $rss_overview_length).'</b></i>';
                 if (isset($_GET['direct'])) {
                     $dvd['overview'] .= "<a href = \"".$collectionurl."index.php?action=show&mediaid=".$dvd['id']."\">[...]</a>";
@@ -674,11 +674,11 @@ if ($rss_report_leafs) {
             }
         }
         else {
-//          $dvd['overview'] = htmlspecialchars($dvd['overview'], ENT_COMPAT, 'ISO-8859-1');
+//          $dvd['overview'] = htmlspecialchars($dvd['overview'], ENT_COMPAT, 'UTF-8');
         }
 
         if (!empty($dvd['description'])) {
-            $dvd['description'] = htmlspecialchars($dvd['description'], ENT_COMPAT, 'ISO-8859-1');
+            $dvd['description'] = htmlspecialchars($dvd['description'], ENT_COMPAT, 'UTF-8');
             switch ($titledesc) {
             case 0:
                 $dvd['description'] = '';
@@ -730,9 +730,9 @@ if ($rss_report_leafs) {
         echo "          <b>".$lang['PRODUCTIONYEAR'].":</b> ".$dvd['productionyear']."<br>\n";
         echo "          <b>".$lang['RATING'].":</b> ".$dvd['rating']."<br>\n";
         if ($rss_show_purchase_place && !empty($dvd['purchaseplace']))
-            echo "          <b>".$lang['PURCHASEPLACE'].":</b> ".htmlspecialchars($dvd['purchaseplace'], ENT_COMPAT, 'ISO-8859-1')."<br>\n";
+            echo "          <b>".$lang['PURCHASEPLACE'].":</b> ".htmlspecialchars($dvd['purchaseplace'], ENT_COMPAT, 'UTF-8')."<br>\n";
         if ($rss_show_notes && !empty($dvd['notes']))
-            echo "          <p>".htmlspecialchars($dvd['notes'], ENT_COMPAT, 'ISO-8859-1')."</p>\n";
+            echo "          <p>".htmlspecialchars($dvd['notes'], ENT_COMPAT, 'UTF-8')."</p>\n";
 
         if ($dvd['overview'] != '' && $rss_overview_length != 0)
             echo "          <p>".$dvd['overview']."</p>\n";

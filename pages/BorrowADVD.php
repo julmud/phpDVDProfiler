@@ -17,17 +17,17 @@ include_once('global.php');
     if ($dvd['description'] != '')
         $name .= " ($dvd[description])";
 
-    sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
+    sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
 
     if (isset($emailaddr)) {
         setcookie('emailaddr', $emailaddr, ['path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
-        $safe_name = htmlspecialchars($name, ENT_QUOTES, 'windows-1252');
-        $safe_emailaddr = htmlspecialchars($emailaddr, ENT_QUOTES, 'windows-1252');
+        $safe_name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $safe_emailaddr = htmlspecialchars($emailaddr, ENT_QUOTES, 'UTF-8');
         echo<<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$safe_name</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 </head>
@@ -58,13 +58,13 @@ EOT;
     if ($_COOKIE['emailaddr'] != $lang['BORROW_PROMPT_STRING'])
         $onfocus = '';
     $displayEmailaddr = htmlentities($_COOKIE['emailaddr']);
-    $safe_name = htmlspecialchars($name, ENT_QUOTES, 'windows-1252');
-    $safe_mediaid = htmlspecialchars($mediaid, ENT_QUOTES, 'windows-1252');
+    $safe_name = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+    $safe_mediaid = htmlspecialchars($mediaid, ENT_QUOTES, 'UTF-8');
     echo<<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$safe_name</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <script type="text/javascript">

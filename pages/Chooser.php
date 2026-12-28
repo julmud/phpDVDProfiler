@@ -6,7 +6,7 @@ if (!defined('IN_SCRIPT'))
     define('IN_SCRIPT', 1);
 include_once('global.php');
 
-sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
+sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
 
     if (!isset($ChangedColor))
         $ChangedColor = 'Gold';
@@ -287,7 +287,7 @@ EOT;
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$lang[CHOOSERSHORT] - $lang[CHOOSERDESC]</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <script type="text/javascript">

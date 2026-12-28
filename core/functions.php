@@ -961,7 +961,7 @@ global $maxheadshotwidth, $ClassColor;
             function ($matches) {
                 return "%" . dechex(ord($matches[0]));
             },
-            htmlspecialchars($imagename, ENT_COMPAT, "ISO-8859-1")
+            htmlspecialchars($imagename, ENT_COMPAT, "UTF-8")
         );
         $filenameurl = $escapedfilename
             ? str_replace("'", "%27", $escapedfilename)
@@ -1096,14 +1096,14 @@ function GetRatingLogo($locale, $ratingsystem, $rating) {
     $rfn = "rating_{$locale}_" . str_replace('/', '-', strtolower($ratingsystem.'_'.$rating)) . '.gif';
     if (extension_loaded('intl')) {
         $transliterator = Transliterator::createFromRules(':: Any-Latin; :: Latin-ASCII; :: NFD; :: [:Nonspacing Mark:] Remove; :: Lower(); :: NFC;', Transliterator::FORWARD);
-        $normalized = $transliterator->transliterate(mb_convert_encoding($rfn, 'ISO-8859-1', 'UTF-8'));
+        $normalized = $transliterator->transliterate($rfn);
         $logo = _testFile($normalized);
         if ($logo) {
             return $logo;
         }
     }
 
-    $normalized = iconv('ISO-8859-1', 'ascii//TRANSLIT', $rfn);
+    $normalized = iconv('UTF-8', 'ascii//TRANSLIT', $rfn);
     $logo = _testFile($normalized);
     if ($logo) {
         return $logo;

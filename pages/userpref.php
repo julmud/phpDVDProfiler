@@ -1,6 +1,6 @@
 <?php
 require_once(__DIR__ . '/../bootstrap.php');
-/*  $Id$ */
+/*  $Id: cd4cff9bd68bf158db5c6d33d16ed05f10171205 $ */
 
 defined('IN_SCRIPT') || define('IN_SCRIPT', 1);
 include_once('version.php');
@@ -17,7 +17,7 @@ function renderPrefPageHeader($title) {
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="dark">
 <head>
-<meta charset="windows-1252">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -131,7 +131,7 @@ global $debugskin;
         if ($ajax) {
             echo "<div class=\"text-center py-4\"><h5>{$lang['PREFS']['USERPREFS']}</h5><p>{$lang['PREFS']['NOPREFSETTABLE']}</p></div>";
         } else {
-            header('Content-Type: text/html; charset="windows-1252";');
+            header('Content-Type: text/html; charset="UTF-8";');
             echo renderPrefPageHeader($lang['PREFS']['USERPREFS']);
             echo<<<EOT
 <div class="container py-4"><div class="text-center"><h5>{$lang['PREFS']['USERPREFS']}</h5><p>{$lang['PREFS']['NOPREFSETTABLE']}</p>
@@ -142,7 +142,7 @@ EOT;
         exit;
     }
 
-    if (!$ajax) sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
+    if (!$ajax) sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
 
     // Authentication - same credentials as update page
     $pref_authorized = false;
@@ -216,7 +216,7 @@ EOT;
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="dark">
 <head>
-<meta charset="windows-1252">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{$lang['PREFS']['USERPREFS']}</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">

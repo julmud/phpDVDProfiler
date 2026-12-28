@@ -264,7 +264,7 @@ if ($step === 2) {
     $log = [];
 
     // Create database if not exists (dbname is already validated to [a-zA-Z0-9_])
-    if ($conn->query("CREATE DATABASE IF NOT EXISTS `$dbname` CHARACTER SET latin1")) {
+    if ($conn->query("CREATE DATABASE IF NOT EXISTS `$dbname` CHARACTER SET utf8mb4")) {
         $log[] = ['ok', "Database <code>$dbname</code> ready."];
     } else {
         $log[] = ['fail', "Could not create database: " . $conn->error];
@@ -277,7 +277,7 @@ if ($step === 2) {
         header('Location: install.php?step=1');
         exit;
     }
-    $conn->set_charset('utf8');
+    $conn->set_charset('utf8mb4');
 
     // Load and execute schema
     $schema = file_get_contents($schemaFile);

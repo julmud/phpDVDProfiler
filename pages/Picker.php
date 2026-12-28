@@ -388,8 +388,8 @@ global $getimages, $img_webpathf, $thumbnails;
         if (($count++ % 5) == 1)
             $results .= '</tr><tr>';
         $thumbs = GetThumbFromId($row['id']);
-        $esc_id = htmlspecialchars($row['id'], ENT_QUOTES, 'ISO-8859-1');
-        $esc_title = htmlspecialchars($row['title'], ENT_QUOTES, 'ISO-8859-1');
+        $esc_id = htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8');
+        $esc_title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
         if ($InMenu == '0')
             $results .= "<td valign=top align=center width=\"20%\"><a href='index.php?lastmedia=$esc_id' target='phpdvd'>$thumbs<br>$esc_title</a></td>";
         else
@@ -405,12 +405,12 @@ global $getimages, $img_webpathf, $thumbnails;
     if (!$ShowSQLInPicker) {
         $MainQuery = '';
     } else {
-        $MainQuery = htmlspecialchars($MainQuery, ENT_QUOTES, 'ISO-8859-1');
+        $MainQuery = htmlspecialchars($MainQuery, ENT_QUOTES, 'UTF-8');
     }
 
-    sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
-    $esc_chooser = htmlspecialchars($lang['CHOOSEREXECUTION'] ?? '', ENT_QUOTES, 'ISO-8859-1');
-    $esc_querytime = htmlspecialchars($querytime, ENT_QUOTES, 'ISO-8859-1');
+    sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
+    $esc_chooser = htmlspecialchars($lang['CHOOSEREXECUTION'] ?? '', ENT_QUOTES, 'UTF-8');
+    $esc_querytime = htmlspecialchars($querytime, ENT_QUOTES, 'UTF-8');
 
     echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">

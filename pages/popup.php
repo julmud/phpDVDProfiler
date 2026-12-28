@@ -146,12 +146,12 @@ global $DVD_ACTOR_TABLE, $DVD_CREDITS_TABLE, $db, $lang, $ApplyDividerContinuati
 }
 
     if (!$ajax) {
-        header('Content-Type: text/html; charset="windows-1252";');
+        header('Content-Type: text/html; charset="UTF-8";');
         echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$lang[$acttype] $lang[INFORMATION]</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <script type="text/javascript">

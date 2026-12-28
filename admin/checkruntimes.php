@@ -7,7 +7,7 @@ if (!isset($_SERVER['QUERY_STRING'])) {
 }
 require_once __DIR__ . '/../bootstrap.php';
 include_once 'global.php';
-sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
+sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
 
     if (!isset($runtimeslack)) {
         $runtimeslack = 2;

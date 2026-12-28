@@ -318,12 +318,12 @@ global $lineno, $addlineno;
     }
 }
 
-function GetXMLTreeFromString($data, $inputencoding='ISO-8859-1') {
+function GetXMLTreeFromString($data, $inputencoding='UTF-8') {
 global $inbrowser, $lang, $WorkAroundLibxmlBug, $HTMLEntSearch, $HTMLEntReplace;
 
     $data = '<?xml version="1.0" encoding="'.$inputencoding.'"?>' . "\n" . $data; // for php5
     $parser = xml_parser_create($inputencoding);
-    xml_parser_set_option($parser, XML_OPTION_TARGET_ENCODING, 'ISO-8859-1');
+    xml_parser_set_option($parser, XML_OPTION_TARGET_ENCODING, 'UTF-8');
     xml_parser_set_option($parser, XML_OPTION_CASE_FOLDING, true);
     xml_parser_set_option($parser, XML_OPTION_SKIP_WHITE, false);
     if ($WorkAroundLibxmlBug) {
@@ -368,7 +368,7 @@ global $inbrowser, $lang, $WorkAroundLibxmlBug, $HTMLEntSearch, $HTMLEntReplace;
         echo hexdump(substr($data, $where_exactly+1, $amt_on_either_side), $amt_on_either_side, '     ');
         echo $lang['IMPORTBADXML5'];
         if ($inbrowser) {
-            print_r(htmlspecialchars($data, ENT_COMPAT, 'ISO-8859-1'));
+            print_r(htmlspecialchars($data, ENT_COMPAT, 'UTF-8'));
             echo "</pre>\n\n";
         }
         else
@@ -593,12 +593,12 @@ global $pscommand, $eoln, $ReportOnMemory;
 function PrepareBrowserOutput() {
 global $lang;
 
-    sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
+    sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
     echo<<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$lang[IMPORTTITLE]</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 </head>
@@ -1009,7 +1009,7 @@ global $common_actor, $common_actor_stats, $common_credit, $common_credit_stats,
                     }
                 } while (strpos($temp, '<DVD') === false);
                 if ($inputencoding == '')
-                    $inputencoding = 'ISO-8859-1';
+                    $inputencoding = 'UTF-8';
                 if ($UpdateLast['Offset'] > 0) {
                     fseek($fh, $UpdateLast['Offset']);
                     $UpdateLast['Offset'] = 0;

@@ -18,7 +18,7 @@ include_once('locale.php');
 $Deb = "//\t";
 if ($UpdateDebug)
     $Deb = "\t";
-@header('Content-Type: text/javascript; charset="windows-1252";');
+@header('Content-Type: text/javascript; charset="UTF-8";');
 echo <<<EOT
 var StatusLine=null, OutputWindow=null;
 var StatusFrequency=$UpdateStatusFrequency, MillisecondPauseBetweenPosts=$UpdateMillisecondPauseBetweenPosts;

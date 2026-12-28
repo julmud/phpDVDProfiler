@@ -12,7 +12,7 @@ function MakeAPercentage($value, $total, $decimals=0) {
     return($frac);
 }
 
-    if (!$ajax) sendNoCacheHeaders('Content-Type: text/html; charset="windows-1252";');
+    if (!$ajax) sendNoCacheHeaders('Content-Type: text/html; charset="UTF-8";');
 
     if (!DisplayIfIsPrivateOrAlways($handleadult)) {
         $noadult = "AND isadulttitle=0";
@@ -95,7 +95,7 @@ EOT;
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$lang[STATISTICS]</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 </head>

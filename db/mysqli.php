@@ -56,7 +56,7 @@ class sql_db
         if ($this->dbname != '')
         {
             try {
-                $this->db_connect_id->set_charset("utf8");
+                $this->db_connect_id->set_charset("utf8mb4");
                 if (mysqli_select_db($this->db_connect_id, $this->dbname))
                 {
                     return $this->db_connect_id;
@@ -203,16 +203,16 @@ class sql_db
                     $endtime = explode(' ', microtime());
                     $endtime = $endtime[0] + $endtime[1] - $starttime;
 
-                    $this->sql_report .= "<pre>Query:\t" . htmlspecialchars(preg_replace('/[\s]*[\n\r\t]+[\n\r\s\t]*/', "\n\t", $query), ENT_COMPAT, 'ISO-8859-1') . "\n\n";
+                    $this->sql_report .= "<pre>Query:\t" . htmlspecialchars(preg_replace('/[\s]*[\n\r\t]+[\n\r\s\t]*/', "\n\t", $query), ENT_COMPAT, 'UTF-8') . "\n\n";
 
                     if ($this->query_result)
                     {
-                        $this->sql_report .= "Time before:  " . htmlspecialchars($curtime, ENT_COMPAT, 'ISO-8859-1') . "\nTime after:   " . htmlspecialchars($endtime, ENT_COMPAT, 'ISO-8859-1') . "\nElapsed time: <b>" . htmlspecialchars($endtime - $curtime, ENT_COMPAT, 'ISO-8859-1') . "</b>\n</pre>";
+                        $this->sql_report .= "Time before:  " . htmlspecialchars($curtime, ENT_COMPAT, 'UTF-8') . "\nTime after:   " . htmlspecialchars($endtime, ENT_COMPAT, 'UTF-8') . "\nElapsed time: <b>" . htmlspecialchars($endtime - $curtime, ENT_COMPAT, 'UTF-8') . "</b>\n</pre>";
                     }
                     else
                     {
                         $error = $this->sql_error();
-                        $this->sql_report .= '<b>FAILED</b> - MySQL Error ' . htmlspecialchars($error['code'], ENT_COMPAT, 'ISO-8859-1') . ': ' . htmlspecialchars($error['message'], ENT_COMPAT, 'ISO-8859-1') . '<br><br><pre>';
+                        $this->sql_report .= '<b>FAILED</b> - MySQL Error ' . htmlspecialchars($error['code'], ENT_COMPAT, 'UTF-8') . ': ' . htmlspecialchars($error['message'], ENT_COMPAT, 'UTF-8') . '<br><br><pre>';
                     }
 
                     $this->sql_time += $endtime - $curtime;
@@ -233,9 +233,9 @@ class sql_db
                                 {
                                     $html_table = TRUE;
                                     $this->sql_report .= "<table width=100% border=1 cellpadding=2 cellspacing=1>\n";
-                                    $this->sql_report .= "<tr>\n<td><b>" . implode("</b></td>\n<td><b>", array_map(function($v) { return htmlspecialchars($v, ENT_COMPAT, 'ISO-8859-1'); }, array_keys($row))) . "</b></td>\n</tr>\n";
+                                    $this->sql_report .= "<tr>\n<td><b>" . implode("</b></td>\n<td><b>", array_map(function($v) { return htmlspecialchars($v, ENT_COMPAT, 'UTF-8'); }, array_keys($row))) . "</b></td>\n</tr>\n";
                                 }
-                                $this->sql_report .= "<tr>\n<td>" . implode("&nbsp;</td>\n<td>", array_map(function($v) { return htmlspecialchars($v ?? '', ENT_COMPAT, 'ISO-8859-1'); }, array_values($row))) . "&nbsp;</td>\n</tr>\n";
+                                $this->sql_report .= "<tr>\n<td>" . implode("&nbsp;</td>\n<td>", array_map(function($v) { return htmlspecialchars($v ?? '', ENT_COMPAT, 'UTF-8'); }, array_values($row))) . "&nbsp;</td>\n</tr>\n";
                             }
                         }
 
@@ -413,7 +413,7 @@ class sql_db
         }
         if ($row && $this->convertToUtf8) {
             foreach ($row as $k => $v) {
-                if (is_string($v)) {
+                if (is_string($v) && !mb_check_encoding($v, 'UTF-8')) {
                     $c = iconv('CP1250', 'UTF-8//IGNORE', $v);
                     if ($c !== false) $row[$k] = $c;
                 }
@@ -520,7 +520,7 @@ class sql_db
         }
         if ($row && $this->convertToUtf8) {
             foreach ($row as $k => $v) {
-                if (is_string($v)) {
+                if (is_string($v) && !mb_check_encoding($v, 'UTF-8')) {
                     $c = iconv('CP1250', 'UTF-8//IGNORE', $v);
                     if ($c !== false) $row[$k] = $c;
                 }
@@ -587,10 +587,10 @@ class sql_db
             $this_page .= '&' . $the_query;
 
             // Escape all user-controllable and internal data to prevent XSS
-            $esc_layer = htmlspecialchars(SQL_LAYER, ENT_QUOTES, 'ISO-8859-1');
-            $esc_error = htmlspecialchars(($this->db_connect_id) ? mysqli_error($this->db_connect_id) : mysqli_connect_error(), ENT_QUOTES, 'ISO-8859-1');
-            $esc_page = htmlspecialchars($this_page, ENT_QUOTES, 'ISO-8859-1');
-            $esc_sql = ($sql != '') ? '<br /><br /><u>SQL</u><br /><br />' . htmlspecialchars($sql, ENT_QUOTES, 'ISO-8859-1') : '';
+            $esc_layer = htmlspecialchars(SQL_LAYER, ENT_QUOTES, 'UTF-8');
+            $esc_error = htmlspecialchars(($this->db_connect_id) ? mysqli_error($this->db_connect_id) : mysqli_connect_error(), ENT_QUOTES, 'UTF-8');
+            $esc_page = htmlspecialchars($this_page, ENT_QUOTES, 'UTF-8');
+            $esc_sql = ($sql != '') ? '<br /><br /><u>SQL</u><br /><br />' . htmlspecialchars($sql, ENT_QUOTES, 'UTF-8') : '';
 
             $message = '<u>SQL ERROR</u> [ ' . $esc_layer . ' ]<br /><br />' . $esc_error . '<br /><br /><u>CALLING PAGE</u><br /><br />'  . $esc_page . $esc_sql . '<br />';
             trigger_error($message, E_USER_ERROR);

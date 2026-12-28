@@ -15,7 +15,7 @@ $ajax = isset($_GET['ajax']) || isset($_POST['ajax']) || (isset($_SERVER['HTTP_X
 if ($ajax) {
     $db->convertToUtf8 = true;
 }
-define('HTML_CHARSET', $ajax ? 'UTF-8' : 'ISO-8859-1');
+define('HTML_CHARSET', 'UTF-8');
 checkOutOfDateSchema($action);
 
 $iconPath = 'gfx';
@@ -132,7 +132,7 @@ if ($action == 'notes') {
     $result = $db->sql_query("SELECT notes FROM $DVD_TABLE WHERE id='".$db->sql_escape($mediaid)."'") or die($db->sql_error());
     $data = $db->sql_fetchrow($result);
     $db->sql_freeresult($result);
-    header('Content-Type: text/html; charset="windows-1252";');
+    header('Content-Type: text/html; charset="UTF-8";');
     echo $data['notes'];
     DebugSQL($db, "$action");
     exit;
@@ -168,12 +168,12 @@ if ($action == 'image') {
     $whattodo = "$mobilepage?action=show&amp;mediaid=$mediaid";
     if ($popupimages)
         $whattodo = "javascript:window.close()";
-    header('Content-Type: text/html; charset="windows-1252";');
+    header('Content-Type: text/html; charset="UTF-8";');
     echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>CoverScan</title>
 <link rel=stylesheet type="text/css" href="format.css.php">
 <link rel="SHORTCUT ICON" href="$iconPath/favicon.ico">
@@ -1012,12 +1012,12 @@ if ($action == 'nav') {
 
     $clearbutton = "<input type=button class=input value=\"$lang[CLEAR]\" onclick=\"ClearSearch('".addslashes($searchurl)."')\">";
     $searchbutton = "<input type=button class=input value=\"$lang[SEARCH]\" onClick=\"navform.submit()\">";
-    header('Content-Type: text/html; charset="windows-1252";');
+    header('Content-Type: text/html; charset="UTF-8";');
     echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
   <title>Nav Frame</title>
   <link rel=stylesheet type="text/css" href="format.css.php">
   <link rel="SHORTCUT ICON" href="$iconPath/favicon.ico">
@@ -1939,12 +1939,12 @@ if ($action == 'menu') {
         $let = '';
 
     if (!$ajax) {
-    header('Content-Type: text/html; charset="windows-1252";');
+    header('Content-Type: text/html; charset="UTF-8";');
     echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <link rel=stylesheet type="text/css" href="format.css.php">
 <base target="entry">
 <title>Menu Frame</title>
@@ -3443,12 +3443,12 @@ if ($action == 'show') {
         if ($titleorig == 1)
             $origtitle = $lang['TITLE'];
         if (!$ajax) {
-        header('Content-Type: text/html; charset="windows-1252";');
+        header('Content-Type: text/html; charset="UTF-8";');
         echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$dvd[title]</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <link rel="SHORTCUT ICON" href="$iconPath/favicon.ico">
@@ -4188,12 +4188,12 @@ EOT;
     }
     else {
         if (!$ajax) {
-        header('Content-Type: text/html; charset="windows-1252";');
+        header('Content-Type: text/html; charset="UTF-8";');
         echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html>
 <head>
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=windows-1252">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; CHARSET=UTF-8">
 <title>$lang[EMPTYLIST]</title>
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <link rel="SHORTCUT ICON" href="$iconPath/favicon.ico">

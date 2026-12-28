@@ -26,7 +26,7 @@ $galleryver = "2 v1.5";
 defined('IN_SCRIPT') || define('IN_SCRIPT', 1);
 include_once('global.php');
 
-if (!$ajax) header('Content-Type: text/html; charset="windows-1252";');
+if (!$ajax) header('Content-Type: text/html; charset="UTF-8";');
 
 function get_children($id,$bs){
     global $sql, $DVD_TABLE, $db, $plusclass, $FnExt, $FnWebPath, $img_physpath, $PHP_SELF;
@@ -40,7 +40,7 @@ function get_children($id,$bs){
         show_profile($dvd, $bs);
         if ($dvd['boxchild'] != 0){
             $nbs = "bs".str_replace('.', '_', $dvd['id']);
-            echo "   <div class=\"".htmlspecialchars($plusclass, ENT_QUOTES, 'ISO-8859-1')."\" id=\"".htmlspecialchars($nbs, ENT_QUOTES, 'ISO-8859-1')."\">\n";
+            echo "   <div class=\"".htmlspecialchars($plusclass, ENT_QUOTES, 'UTF-8')."\" id=\"".htmlspecialchars($nbs, ENT_QUOTES, 'UTF-8')."\">\n";
             get_children($dvd['id'],$nbs);
             echo "   </div>\n";
         }
@@ -117,31 +117,31 @@ function show_profile(&$dvd, $bs = 'DVDs') {
     formatTheTitle($dvd);
     format_addinfo ($dvd);
 
-    $esc_id = htmlspecialchars($dvd['id'], ENT_QUOTES, 'ISO-8859-1');
-    $esc_title = htmlspecialchars($dvd['title'], ENT_QUOTES, 'ISO-8859-1');
-    $esc_addinfo = htmlspecialchars($dvd['addinfo'] ?? '', ENT_QUOTES, 'ISO-8859-1');
+    $esc_id = htmlspecialchars($dvd['id'], ENT_QUOTES, 'UTF-8');
+    $esc_title = htmlspecialchars($dvd['title'], ENT_QUOTES, 'UTF-8');
+    $esc_addinfo = htmlspecialchars($dvd['addinfo'] ?? '', ENT_QUOTES, 'UTF-8');
 
     if (file_exists($img_physpath.$dvd['id'].$FnExt)){
-        $img = htmlspecialchars($FnWebPath.$dvd['id'].$FnExt, ENT_QUOTES, 'ISO-8859-1');
+        $img = htmlspecialchars($FnWebPath.$dvd['id'].$FnExt, ENT_QUOTES, 'UTF-8');
     }
     else {
         $img = "gfx/unknown.jpg";
     }
 
     if ($getimages == 3) {
-        $tn = htmlspecialchars($FnWebPath.$thumbnails."/".$dvd['id'].$FnExt, ENT_QUOTES, 'ISO-8859-1');
+        $tn = htmlspecialchars($FnWebPath.$thumbnails."/".$dvd['id'].$FnExt, ENT_QUOTES, 'UTF-8');
     }
     else {
-        $tn = htmlspecialchars(physpathToWebpath(resizeJpg($dvd, ($DoBack?'b':'f'), $imagewidth, $thumbqual)), ENT_QUOTES, 'ISO-8859-1');
+        $tn = htmlspecialchars(physpathToWebpath(resizeJpg($dvd, ($DoBack?'b':'f'), $imagewidth, $thumbqual)), ENT_QUOTES, 'UTF-8');
     }
 
     $boximg = $boxcode = '';
-    $esc_bs = htmlspecialchars($bs, ENT_QUOTES, 'ISO-8859-1');
+    $esc_bs = htmlspecialchars($bs, ENT_QUOTES, 'UTF-8');
 
     if ($dvd['boxchild'] != 0 ){
         $nbs = "bs". str_replace('.', '_', $dvd['id']);
-        $esc_nbs = htmlspecialchars($nbs, ENT_QUOTES, 'ISO-8859-1');
-        $boximg = '<img src="'.htmlspecialchars($plusgif, ENT_QUOTES, 'ISO-8859-1').'" onclick="dh(\''.htmlspecialchars($nbs, ENT_QUOTES, 'ISO-8859-1').'\',this)" alt = "">';
+        $esc_nbs = htmlspecialchars($nbs, ENT_QUOTES, 'UTF-8');
+        $boximg = '<img src="'.htmlspecialchars($plusgif, ENT_QUOTES, 'UTF-8').'" onclick="dh(\''.htmlspecialchars($nbs, ENT_QUOTES, 'UTF-8').'\',this)" alt = "">';
         $boxcode = "   <div class = \"plusbox\">\n"
                 ."   ".$boximg."\n"
                 ."    <a href=\"".$img."\" rel=\"lightbox[".$esc_nbs."]\" dvdlink=\"&lt;a href=&quot;$PHP_SELF?mediaid={$esc_id}&amp;action=show&quot;&gt;{$esc_title}{$esc_addinfo}&lt;/a&gt;\"></a>\n"
@@ -150,10 +150,10 @@ function show_profile(&$dvd, $bs = 'DVDs') {
 
     if ($ajax) {
         // AJAX mode: use loadDvdContent for navigation
-        $js_id = htmlspecialchars(addslashes($dvd['id']), ENT_QUOTES, 'ISO-8859-1');
+        $js_id = htmlspecialchars(addslashes($dvd['id']), ENT_QUOTES, 'UTF-8');
         $dvdLink = "href=\"#\" data-mediaid=\"{$esc_id}\" onclick=\"loadDvdContent('{$js_id}');return false;\"";
     } else {
-        $dvdLink = "href=\"".htmlspecialchars($PHP_SELF, ENT_QUOTES, 'ISO-8859-1')."?mediaid=".$esc_id."&amp;action=show\"";
+        $dvdLink = "href=\"".htmlspecialchars($PHP_SELF, ENT_QUOTES, 'UTF-8')."?mediaid=".$esc_id."&amp;action=show\"";
     }
     echo "   <div class = \"gallery\">\n".
          "    <div class = \"picbox\">\n".
@@ -204,7 +204,7 @@ function css($divheight, $divwidth){
 <head>
  <title><?php echo $Title; ?></title>
  <link rel="stylesheet" type="text/css" href="./format.css.php">
- <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+ <meta http-equiv="content-type" content="text/html; charset=UTF-8">
  <script type="text/javascript">
   <!--
    function dh(theitems, obj) {
@@ -473,7 +473,7 @@ function site_footer(){
   </p>
   <p>
     <?php
-    $link = htmlspecialchars($PHP_SELF."?".$_SERVER['QUERY_STRING']."&showall=true", ENT_QUOTES, 'ISO-8859-1');
+    $link = htmlspecialchars($PHP_SELF."?".$_SERVER['QUERY_STRING']."&showall=true", ENT_QUOTES, 'UTF-8');
     echo "     <a href=\"".$link."\" class=\"f4\" style=\"background-color:transparent\">Show all</a>\n";
     ?>
   </p>
@@ -921,14 +921,14 @@ while($dvd = $db->sql_fetch_array($result)) {
             $vname = $name;
 
     if (!empty($name))
-            echo "   <a name=\"".htmlspecialchars($name, ENT_QUOTES, 'ISO-8859-1')."\"></a>\n";
+            echo "   <a name=\"".htmlspecialchars($name, ENT_QUOTES, 'UTF-8')."\"></a>\n";
 
     if (isset ($_GET['searchby']) && !empty ($_GET['searchby'])) $dvd['boxchild'] = 0;
     show_profile($dvd);
 
     if ($dvd['boxchild'] != 0){
         $bs = "bs".str_replace('.', '_', $dvd['id']);
-        echo " <div  class=\"".htmlspecialchars($plusclass, ENT_QUOTES, 'ISO-8859-1')."\" id=\"".htmlspecialchars($bs, ENT_QUOTES, 'ISO-8859-1')."\">\n";
+        echo " <div  class=\"".htmlspecialchars($plusclass, ENT_QUOTES, 'UTF-8')."\" id=\"".htmlspecialchars($bs, ENT_QUOTES, 'UTF-8')."\">\n";
         get_children($dvd['id'],$bs);
         echo " </div>\n";
     }

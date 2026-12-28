@@ -308,7 +308,7 @@ if (!empty($ajax)) {
     echo "<center><table width=\"100%\" cellpadding=0 cellspacing=0><tr class=f1><td colspan=$numcols>{$lang['WS']['HEADING']}</td></tr>";
     goto ws_content_start;
 }
-header('Content-Type: text/html; charset="windows-1252";');
+header('Content-Type: text/html; charset="UTF-8";');
 echo<<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
