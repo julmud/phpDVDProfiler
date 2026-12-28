@@ -478,8 +478,8 @@ if (!function_exists('stripos')) {
 }
 
 if (!function_exists('file_get_contents')) {
-    function file_get_contents($filename) {
-        return implode('', file($filename));
+    function file_get_contents($filename, $use_include_path = false, $context = null) {
+        return implode('', file($filename, $use_include_path, $context));
     }
 }
 

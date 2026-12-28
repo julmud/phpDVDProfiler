@@ -237,7 +237,13 @@ if ($step === 2) {
         exit;
     }
 
-    // Validate table_prefix: only alphanumeric and underscore allowed (prevents SQL injection via schema replacement)
+    // Validate dbname and table_prefix: only alphanumeric and underscore allowed
+    // (prevents SQL injection via CREATE DATABASE and schema replacement)
+    if (!preg_match('/^[a-zA-Z0-9_]+$/', $dbname)) {
+        $_SESSION['inst_error'] = 'Database name may only contain letters, numbers, and underscores.';
+        header('Location: install.php?step=1');
+        exit;
+    }
     if (!preg_match('/^[a-zA-Z0-9_]+$/', $table_prefix)) {
         $_SESSION['inst_error'] = 'Table prefix may only contain letters, numbers, and underscores.';
         header('Location: install.php?step=1');
@@ -255,9 +261,8 @@ if ($step === 2) {
 
     $log = [];
 
-    // Create database if not exists
-    $dbnameSafe = $conn->real_escape_string($dbname);
-    if ($conn->query("CREATE DATABASE IF NOT EXISTS `$dbnameSafe` CHARACTER SET latin1")) {
+    // Create database if not exists (dbname is already validated to [a-zA-Z0-9_])
+    if ($conn->query("CREATE DATABASE IF NOT EXISTS `$dbname` CHARACTER SET latin1")) {
         $log[] = ['ok', "Database <code>$dbname</code> ready."];
     } else {
         $log[] = ['fail', "Could not create database: " . $conn->error];

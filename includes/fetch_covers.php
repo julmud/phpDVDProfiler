@@ -47,8 +47,9 @@ if (isset($_GET['tmdb_action'])) {
         $allowedSizes = ['w92','w154','w185','w342','w500','w780','original'];
         if (!in_array($size, $allowedSizes, true)) { echo json_encode(['error' => 'Invalid size']); exit; }
 
-        // Validate $poster_path: must be /alphanumeric+dots+hyphens (e.g. /abc123.jpg)
-        if (!preg_match('#^/[a-zA-Z0-9._-]+$#', $poster_path)) { echo json_encode(['error' => 'Invalid poster path']); exit; }
+        // Validate $poster_path: /alphanumeric name + image extension (e.g. /abc123.jpg)
+        if (!preg_match('#^/([a-zA-Z0-9_-]+)\.(jpe?g|png|webp)$#i', $poster_path, $pm)) { echo json_encode(['error' => 'Invalid poster path']); exit; }
+        $img_url = $TMDB_IMG_BASE . $size . '/' . $pm[1] . '.' . strtolower($pm[2]);
 
         // Look up the media ID in the database to avoid constructing paths from user input
         $row = $db->sql_fetchrow($db->sql_query(
@@ -61,7 +62,7 @@ if (isset($_GET['tmdb_action'])) {
         $thumbname = $img_physpath . $thumbnails . '/' . $cleanId . 'f.jpg';
 
         $ctx = stream_context_create(['http' => ['timeout' => 30]]);
-        $imgData = @file_get_contents($TMDB_IMG_BASE . $size . $poster_path, false, $ctx);
+        $imgData = @file_get_contents($img_url, false, $ctx);
         if ($imgData === false) { echo json_encode(['error' => 'Failed to download image']); exit; }
         if (file_put_contents($filename, $imgData) === false) { echo json_encode(['error' => "Failed to save"]); exit; }
 
@@ -112,8 +113,8 @@ if ($cf_standalone) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= $lang['CF']['TITLE'] ?></title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
 </head>
 <body>
 <div class="container-fluid">
@@ -141,8 +142,8 @@ if ($cf_standalone) {
   </div>
 
   <div class="d-flex gap-2 mb-3">
-    <input type="text" class="form-control form-control-sm" id="cf-auth-login" placeholder="<?= $lang['LOGIN'] ?>" style="max-width:160px" autocomplete="username">
-    <input type="password" class="form-control form-control-sm" id="cf-auth-pass" placeholder="<?= $lang['PASSWORD'] ?>" style="max-width:160px" autocomplete="current-password">
+    <input type="text" class="form-control form-control-sm" id="cf-auth-login" placeholder="<?= $lang['LOGIN'] ?>" aria-label="<?= $lang['LOGIN'] ?>" style="max-width:160px" autocomplete="username">
+    <input type="password" class="form-control form-control-sm" id="cf-auth-pass" placeholder="<?= $lang['PASSWORD'] ?>" aria-label="<?= $lang['PASSWORD'] ?>" style="max-width:160px" autocomplete="current-password">
   </div>
 
 <?php if ($missing > 0): ?>
@@ -198,8 +199,8 @@ if ($cf_standalone) {
       </div>
       <div class="modal-body">
         <div class="input-group input-group-sm mb-2">
-          <input type="text" class="form-control" id="cfModalQ" placeholder="<?= $lang['CF']['NAMEPH'] ?>">
-          <input type="text" class="form-control" id="cfModalY" placeholder="<?= $lang['CF']['YEARPH'] ?>" style="max-width:80px">
+          <input type="text" class="form-control" id="cfModalQ" placeholder="<?= $lang['CF']['NAMEPH'] ?>" aria-label="<?= $lang['CF']['NAMEPH'] ?>">
+          <input type="text" class="form-control" id="cfModalY" placeholder="<?= $lang['CF']['YEARPH'] ?>" aria-label="<?= $lang['CF']['YEARPH'] ?>" style="max-width:80px">
           <button class="btn btn-outline-info" onclick="cfModalSearch()"><?= $lang['CF']['SEARCH'] ?></button>
         </div>
         <div id="cfModalRes" class="cf-poster-grid"></div>
@@ -325,7 +326,7 @@ if ($cf_standalone) {
 </script>
 <?php if ($cf_standalone): ?>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>
 <?php endif; ?>

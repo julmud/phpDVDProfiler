@@ -879,8 +879,9 @@ global $IsPrivate, $wssortorder, $numcols, $uclass, $yclass, $ws_title, $sort, $
     if (!isset($wssortorder))
         $wssortorder = "sorttitle";
 
-    if (!isset($sort) || !array_key_exists($sort, $defaultorder))
+    if (!isset($sort) || !array_key_exists($sort, $defaultorder)) {
         $sort = $wssortorder;
+    }
 
     if (!isset($order) || ($order != 'asc' && $order != 'desc')) {
         $order = $defaultorder[$sort];
