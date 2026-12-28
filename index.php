@@ -1543,7 +1543,7 @@ if ($action == 'main') {
 // AGW end
 
     if (!isset($lastmedia)) {
-        $IRF = ($searchby!='')? '': $InitialRightFrame;
+        $IRF = ($searchby!='')? $SearchRightFrame : $InitialRightFrame;
         switch ($IRF) {
         case 'Statistics':
             $lastmedia = 'Statistics';
@@ -3116,7 +3116,7 @@ if ($action == 'show') {
             $locale = '0';
 
         $regions = "<a target=\"_blank\" href=\"https://www.invelos.com/Forums.aspx?task=contributionnotes&amp;type=DVD&amp;ProfileUPC=$dvd[id]\">$dvd[upc]</a>";
-        $regions .= " <img src=\"gfx/loc$locale.gif\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"" . $lang['LOCALE'.$locale] .'" alt=""/> ';
+        $regions .= " <img src=\"gfx/countries/loc$locale.png\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"" . $lang['LOCALE'.$locale] .'" alt=""/> ';
 
         if (strstr($dvd['region'], '0') !== false) {
             $regions .= "<img src=\"gfx/region_0.gif\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$lang[ALLREGIONS]\" alt=\"\"/>\n";
@@ -3395,21 +3395,21 @@ if ($action == 'show') {
         if ($dvd['countryoforigin'] != '') {
             countryToLang($dvd['countryoforigin'], $countryname, $countryloc);
             if ($countryloc != '')
-                $xxx .= "<img src=\"gfx/loc$countryloc.gif\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$countryname\" alt=\"\"/>";
+                $xxx .= "<img src=\"gfx/countries/loc$countryloc.png\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$countryname\" alt=\"\"/>";
             $xxx .= "&nbsp;$countryname";
         }
         if ($dvd['countryoforigin2'] != '') {
             if ($xxx != '') $xxx .= ', ';
             countryToLang($dvd['countryoforigin2'], $countryname, $countryloc);
             if ($countryloc != '')
-                $xxx .= "<img src=\"gfx/loc$countryloc.gif\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$countryname\" alt=\"\"/>";
+                $xxx .= "<img src=\"gfx/countries/loc$countryloc.png\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$countryname\" alt=\"\"/>";
             $xxx .= "&nbsp;$countryname";
         }
         if ($dvd['countryoforigin3'] != '') {
             if ($xxx != '') $xxx .= ', ';
             countryToLang($dvd['countryoforigin3'], $countryname, $countryloc);
             if ($countryloc != '')
-                $xxx .= "<img src=\"gfx/loc$countryloc.gif\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$countryname\" alt=\"\"/>";
+                $xxx .= "<img src=\"gfx/countries/loc$countryloc.png\" style=\"vertical-align:-30%; margin-bottom:2px\" title=\"$countryname\" alt=\"\"/>";
             $xxx .= "&nbsp;$countryname";
         }
         $dvd['countryoforigin'] = $xxx;

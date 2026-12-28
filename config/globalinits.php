@@ -142,6 +142,7 @@ $SecondarySortFollowPrimary = true;
 $ShowSQLInPicker    = false;
 $SubmitOldStyle     = false;
 $InitialRightFrame  = '';
+$SearchRightFrame   = '';
 $TitlesPerPage      = 0;
 $TryToFiddleIndices = false;
 $MY_EMAIL_ADDRESS   = '';

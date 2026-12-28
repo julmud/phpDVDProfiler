@@ -258,6 +258,13 @@ $lettermeaning      = 0;
 //$InitialRightFrame = 'Back Gallery';  // Causes the Back Cover gallery to be displayed
 $InitialRightFrame = '';        // Default. Causes the first profile in the menu to be displayed.
 // All other values are equivalent to the default.
+
+// What to display in right-hand frame after a search is performed
+// Same legal values as $InitialRightFrame:
+//$SearchRightFrame = 'Statistics';    // Causes the Statistics page to be displayed
+//$SearchRightFrame = 'Front Gallery'; // Causes the Front Cover gallery to be displayed
+//$SearchRightFrame = 'Back Gallery';  // Causes the Back Cover gallery to be displayed
+$SearchRightFrame = '';         // Default. Causes the first profile in the menu to be displayed.
 // In index.php, one can select the initial DVD to be displayed. There are several examples.
 // Look for the string ' $sql = "SELECT ' to locate the spot ...
 
