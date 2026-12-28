@@ -8,7 +8,7 @@ Alas, the project seems to have been dead for some time and has stopped working 
 
 This fork extends the original project with PHP 8.3+ compatibility and several new features:
 
-- **Modern UI** — Bootstrap 5.3.3 dark theme applied across the entire application
+- **Modern UI** — Bootstrap 5.3.9 dark theme applied across the entire application
 - **Web-based installer** (`install.php`) — 3-step setup wizard that checks requirements, creates configuration, and initializes the database
 - **TMDB Cover Fetcher** — search and download movie posters from The Movie Database; includes one-click auto-fetch for all missing covers
 - **Web-based XML upload** — upload your `collection.xml` directly from the browser instead of requiring FTP access

@@ -20,7 +20,7 @@ function renderPrefPageHeader($title) {
 <meta charset="windows-1252">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <link rel="stylesheet" type="text/css" href="custom.css">
 </head>
@@ -33,7 +33,7 @@ EOT;
 /* ------------------------------------------------------------------ */
 function renderPrefPageFooter() {
     global $endbody;
-    return '<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>'
+    return '<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>'
          . "\n$endbody</html>";
 }
 
@@ -219,7 +219,7 @@ EOT;
 <meta charset="windows-1252">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{$lang['PREFS']['USERPREFS']}</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <link rel="stylesheet" type="text/css" href="custom.css">
 EOT;

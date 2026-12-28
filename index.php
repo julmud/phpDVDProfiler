@@ -1691,9 +1691,9 @@ if ($action == 'main') {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$CurrentSiteTitle</title>
 $rssfeed
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.10.0/css/flag-icons.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="format.css.php">
 <link rel="stylesheet" type="text/css" href="custom.css">
 <link rel="SHORTCUT ICON" href="$iconPath/favicon.ico">
@@ -1821,7 +1821,7 @@ EOT;
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 <script type="text/javascript" src="main.js?v=$jsCacheBust"></script>
 </body>
 </html>

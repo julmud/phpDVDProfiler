@@ -47,7 +47,7 @@ function renderHeader($pageTitle, $step) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>' . htmlspecialchars($pageTitle) . '</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
 body { background: #1a1d21; }
 .installer-card { max-width: 700px; margin: 40px auto; }
@@ -66,7 +66,7 @@ body { background: #1a1d21; }
 
 function renderFooter() {
     echo '</div></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </body></html>';
 }
 
